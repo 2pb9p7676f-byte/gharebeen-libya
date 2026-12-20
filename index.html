@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0e1311">
+  <meta name="description" content="دردشة عشوائية مع غريب ليبي. بدون تسجيل، بدون حساب، نص فقط.">
+  <title>غريبين | دردشة عشوائية لليبيين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- الصفحة الرئيسية -->
+<main id="home" class="screen">
+  <div class="flagbar"><i class="r"></i><i class="k"></i><i class="g"></i></div>
+  <div class="home-inner">
+    <div class="logo">غريبين</div>
+    <h1>غريب ليبي. محادثة وحدة.</h1>
+    <p class="lead">اضغط ابدأ وتتوصل مع شخص ليبي عشوائي. بدون حساب، بدون اسم، نص فقط.</p>
+
+    <label class="check">
+      <input type="checkbox" id="adult">
+      <span>عمري 18 سنة أو أكثر، وأوافق على <a href="/terms.html" target="_blank">الشروط وسياسة الخصوصية</a>.</span>
+    </label>
+
+    <button id="start" class="btn primary big" disabled>ابدأ الدردشة</button>
+    <div class="online"><span class="dot"></span><span id="onlineHome">الدردشة متاحة الآن</span></div>
+
+    <ul class="feats">
+      <li>💬 نص فقط، بدون صور ولا روابط</li>
+      <li>🎮 ألعاب تلعبوها مع بعض داخل الشات</li>
+      <li>⏭️ تخطّى وقت ما تبي</li>
+      <li>🚩 إبلاغ مباشر عن أي إزعاج</li>
+    </ul>
+
+    <p class="warn">لا تشارك معلوماتك الشخصية (رقمك، عنوانك، صورك) مع أي غريب. ولا ترسل فلوس لأي أحد.</p>
+  </div>
+  <footer><a href="/terms.html">الشروط والخصوصية</a></footer>
+</main>
+
+<!-- شاشة الدردشة -->
+<main id="chat" class="screen hidden">
+  <header class="bar">
+    <button id="btnStop" class="icon" title="إنهاء">✕</button>
+    <div class="status">
+      <div id="statusMain">جاري الاتصال...</div>
+      <div id="statusSub" class="sub"></div>
+    </div>
+    <button id="btnReport" class="icon warn" title="إبلاغ">🚩</button>
+    <button id="btnSkip" class="btn small">تخطّى ⏭️</button>
+  </header>
+
+  <div id="msgs" class="msgs" aria-live="polite"></div>
+  <div id="typing" class="typing hidden">الغريب يكتب<span>.</span><span>.</span><span>.</span></div>
+
+  <section id="gamePanel" class="game hidden"></section>
+
+  <form id="composer" class="composer" autocomplete="off">
+    <button type="button" id="btnGames" class="icon" title="ألعاب">🎮</button>
+    <input id="input" type="text" maxlength="500" placeholder="اكتب رسالتك..." enterkeyhint="send" disabled>
+    <button type="submit" id="btnSend" class="btn primary small" disabled>إرسال</button>
+  </form>
+
+  <div id="gameMenu" class="menu hidden">
+    <button data-game="ttt">❌⭕ إكس-أو</button>
+    <button data-game="rps">✊✋✌️ حجر ورقة مقص</button>
+  </div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
